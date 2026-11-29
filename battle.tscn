@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://caskym04781rr"]
+
+[ext_resource type="Script" uid="uid://vvp4mmwbun5y" path="res://battle.gd" id="1_ip7xm"]
+
+[node name="Node2D" type="Node2D" unique_id=796327577]
+script = ExtResource("1_ip7xm")

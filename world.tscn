@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dc6c6ivmrv20"]
+
+[ext_resource type="Script" uid="uid://oje8klg1bgx1" path="res://world.gd" id="1_tlwt5"]
+[ext_resource type="Script" uid="uid://jlurfffcgycb" path="res://player.gd" id="2_aqk2v"]
+[ext_resource type="Script" uid="uid://dutau3orsix8w" path="res://enemy_npc.gd" id="3_036b0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b6raw"]
+size = Vector2(24, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_afw3y"]
+size = Vector2(120, 120)
+
+[node name="World" type="Node2D" unique_id=1802652837]
+script = ExtResource("1_tlwt5")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1159395670]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.078431375, 0.078431375, 0.16862746, 1)
+
+[node name="Road" type="ColorRect" parent="." unique_id=995711867]
+offset_top = 380.0
+offset_right = 1152.0
+offset_bottom = 520.0
+color = Color(0.16862746, 0.16862746, 0.23921569, 1)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1645670017]
+position = Vector2(200, 440)
+script = ExtResource("2_aqk2v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=499530266]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_b6raw")
+
+[node name="EnemyNPC" type="Area2D" parent="." unique_id=207467159]
+position = Vector2(820, 440)
+script = ExtResource("3_036b0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyNPC" unique_id=1770071809]
+shape = SubResource("RectangleShape2D_afw3y")
+
+[node name="Hint" type="Label" parent="EnemyNPC" unique_id=1821664093]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "[E] Говорить"
+
+[node name="DialogLayer" type="CanvasLayer" parent="." unique_id=1164374282]
+
+[node name="DialogBorder" type="ColorRect" parent="DialogLayer" unique_id=1612334201]
+offset_left = 40.0
+offset_top = 470.0
+offset_right = 1112.0
+offset_bottom = 620.0
+
+[node name="DialogBox" type="ColorRect" parent="DialogLayer/DialogBorder" unique_id=356537112]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 1068.0
+offset_bottom = 146.0
+color = Color(0, 0, 0, 1)
+
+[node name="DialogText" type="Label" parent="DialogLayer/DialogBorder/DialogBox" unique_id=1661156181]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 1040.0
+offset_bottom = 110.0
+
+[node name="DialogHint" type="Label" parent="DialogLayer/DialogBorder/DialogBox" unique_id=725051699]
+layout_mode = 0
+offset_left = 950.0
+offset_top = 112.0
+offset_right = 990.0
+offset_bottom = 135.0
+text = "E ▶"
